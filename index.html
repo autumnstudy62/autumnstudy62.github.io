@@ -48,7 +48,7 @@ var v=document.getElementById('v'),card=document.getElementById('card'),nums=doc
 function play(a,b){stopAt=b;var go=function(){v.currentTime=a;v.play();};if(v.readyState<1){v.addEventListener('loadedmetadata',go,{once:true});v.load();}else go();}
 setInterval(function(){if(stopAt!==null&&!v.paused&&v.currentTime>=stopAt){v.pause();stopAt=null;}},60);
 function playS(slow){v.playbackRate=slow?0.75:1;play(OFF+S[i][0],OFF+S[i][1]);}
-function norm(t){t=t.toLowerCase().replace(/[’‘]/g,"'").replace(/fourteen hundred/g,'1400').replace(/\bi'm\b/g,'i am').replace(/\blet's\b/g,'let us').replace(/\bthat's\b/g,'that is').replace(/n's\b/g,'ns').replace(/'/g,'').replace(/-/g,'');
+function norm(t){t=t.toLowerCase().replace(/[’‘]/g,"'").replace(/fourteen hundred/g,'1400').replace(/\bi'?m\b/g,'i am').replace(/\blet'?s\b/g,'let us').replace(/\bthat'?s\b/g,'that is').replace(/n's\b/g,'ns').replace(/'/g,'').replace(/-/g,'');
 t=t.replace(/\btwo\b/g,'2').replace(/[^a-z0-9 ]+/g,' ').replace(/\b([a-z]) (?=[a-z]\b)/g,'$1');return t.split(' ').filter(Boolean);}
 function grade(said){var a=norm(S[i][3]),b=norm(said),n=a.length,m=b.length,d=[],x,y;
 for(x=0;x<=n;x++){d.push(new Array(m+1).fill(0));}
