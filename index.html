@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Autumn study English</title>
+<style>
+:root{--bg:#f3f4f6;--card:#fff;--ink:#23262d;--mut:#667080;--line:#d8dce3;--gold:linear-gradient(135deg,#f7e6a6,#dcb24c 40%,#b08420 70%,#ecd37f);--silver:linear-gradient(135deg,#fff,#dfe2e8 52%,#f6f7f9)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,'Segoe UI',Roboto,sans-serif}
+header{background:var(--silver);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--gold);display:grid;place-items:center;font:800 22px Georgia,serif}
+header b{font:700 21px Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:21px;margin:0 0 4px;line-height:1.3}.mut{color:var(--mut);font-size:14px}
+video{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;display:block;margin:12px 0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 16px;font-weight:700;min-height:44px}
+button.g,button.on{background:var(--gold);border-color:#b08420}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.nums button{min-width:44px;padding:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.who{font-size:13px;font-weight:700;color:#8a6a14}
+.words{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:23px;font-weight:700;margin:8px 0}
+.words span{background:#eef0f3;border-radius:8px;padding:2px 8px}.words .ok{background:#e1f3e9;color:#16794a}.words .no{background:#fbe6e4;color:#b3261e}
+input{width:100%;padding:14px;border:2px solid var(--line);border-radius:12px;font-size:19px}
+.msg{min-height:26px;font-weight:600;margin-top:8px}
+footer{margin-top:20px;font-size:13px;color:var(--mut)}
+</style></head><body>
+<header><span class="logo">A</span><b>Autumn study English</b></header>
+<main>
+<h1>A1 · Bài 1: Welcome! Làm quen hàng xóm mới</h1>
+<div class="mut">Video người thật. Video tự dừng sau mỗi câu.</div>
+<video id="v" playsinline preload="metadata" controls>
+<source src="https://voa-video-ns.akamaized.net/pangeavideo/2021/02/5/5f/5f00c78a-0f84-41e6-949d-bd808bcadf50_720p.mp4#t=200" type="video/mp4">
+</video>
+<div class="row"><button id="mS" class="on">Nói theo</button><button id="mD">Nghe và gõ</button><button id="all">Xem cả đoạn</button></div>
+<div class="row nums" id="nums"></div>
+<div class="card" id="card"></div>
+<footer>Video và lời thoại: VOA Learning English, learningenglish.voanews.com (được phép dùng lại, có ghi nguồn).</footer>
+</main>
+<script>
+var S=[
+[1.0,3.05,'Pete','Hi! Are you Anna?','Chào! Bạn là Anna à?'],
+[3.15,5.45,'Anna','Yes! Hi there! Are you Pete?','Đúng rồi! Chào bạn! Bạn là Pete hả?'],
+[5.5,6.85,'Pete','I am Pete.','Mình là Pete đây.'],
+[6.95,13.0,'Anna',"Nice to meet you. Let's try that again. I'm Anna. Nice to meet you.",'Rất vui được gặp bạn. Mình chào lại nhé. Mình là Anna. Rất vui được gặp bạn.'],
+[13.1,17.15,'Pete',"I'm Pete. Anna, is that A-N-A?",'Mình là Pete. Anna viết là A-N-A hả?'],
+[17.2,20.05,'Anna','No. A-N-N-A.','Không. A-N-N-A cơ.'],
+[20.15,26.7,'Pete',"Well, Anna with two n's. Welcome to 1400 Irving Street!",'À, Anna hai chữ n. Chào mừng đến số 1400 phố Irving!'],
+[26.8,29.5,'Anna','My new apartment! Yes!','Căn hộ mới của mình! Tuyệt!']];
+var OFF=200,i=0,mode='s',stopAt=null,rec=null,res=null,show=true;
+var v=document.getElementById('v'),card=document.getElementById('card'),nums=document.getElementById('nums');
+function play(a,b){stopAt=b;var go=function(){v.currentTime=a;v.play();};if(v.readyState<1){v.addEventListener('loadedmetadata',go,{once:true});v.load();}else go();}
+setInterval(function(){if(stopAt!==null&&!v.paused&&v.currentTime>=stopAt){v.pause();stopAt=null;}},60);
+function playS(slow){v.playbackRate=slow?0.75:1;play(OFF+S[i][0],OFF+S[i][1]);}
+function norm(t){t=t.toLowerCase().replace(/[’‘]/g,"'").replace(/fourteen hundred/g,'1400').replace(/\bi'm\b/g,'i am').replace(/\blet's\b/g,'let us').replace(/\bthat's\b/g,'that is').replace(/n's\b/g,'ns').replace(/'/g,'').replace(/-/g,'');
+t=t.replace(/\btwo\b/g,'2').replace(/[^a-z0-9 ]+/g,' ').replace(/\b([a-z]) (?=[a-z]\b)/g,'$1');return t.split(' ').filter(Boolean);}
+function grade(said){var a=norm(S[i][3]),b=norm(said),n=a.length,m=b.length,d=[],x,y;
+for(x=0;x<=n;x++){d.push(new Array(m+1).fill(0));}
+for(x=1;x<=n;x++)for(y=1;y<=m;y++)d[x][y]=a[x-1]===b[y-1]?d[x-1][y-1]+1:Math.max(d[x-1][y],d[x][y-1]);
+var ok=[];x=n;y=m;while(x>0&&y>0){if(a[x-1]===b[y-1]){ok[x-1]=1;x--;y--;}else if(d[x-1][y]>=d[x][y-1])x--;else y--;}
+return {w:a.map(function(t,k){return [t,ok[k]];}),p:Math.round(d[n][m]/n*100)};}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+function btn(x,f,c){var b=el('button',c,x);b.onclick=f;return b;}
+function render(){
+nums.textContent='';S.forEach(function(s,k){nums.appendChild(btn(String(k+1),function(){go(k);},k===i?'on':''));});
+card.textContent='';var s=S[i];card.appendChild(el('div','who','Câu '+(i+1)+'/'+S.length+' · '+s[2]));
+var w=el('div','words');
+if(res){res.w.forEach(function(p){w.appendChild(el('span',p[1]?'ok':'no',p[0]));});}
+else if(mode==='d'){s[3].split(' ').forEach(function(t){w.appendChild(el('span','',t.replace(/[A-Za-z0-9]/g,'*')));});}
+else if(show){w.appendChild(el('div','',s[3]));}
+card.appendChild(w);
+if(res||(mode==='s'&&show))card.appendChild(el('div','mut',s[4]));
+if(res&&mode==='d')card.appendChild(el('div','',s[3]));
+var r=el('div','row');r.appendChild(btn('▶ Nghe câu',function(){playS(false);},'g'));r.appendChild(btn('Chậm',function(){playS(true);}));
+var msg=el('div','msg');
+if(res)msg.textContent=res.p>=80?'Rất tốt! Đúng '+res.p+'%':'Đúng '+res.p+'%. Nghe lại rồi thử lần nữa nhé.';
+if(mode==='s'){r.appendChild(btn('🎤 Bấm để nói',function(){speak(msg,this);}));r.appendChild(btn(show?'Ẩn chữ':'Hiện chữ',function(){show=!show;res=null;render();}));card.appendChild(r);}
+else{card.appendChild(r);var inp=el('input');inp.placeholder='Gõ câu bạn nghe được, không cần dấu câu';inp.autocomplete='off';
+var chk=function(){if(!inp.value.trim()){inp.focus();return;}res=grade(inp.value);render();};
+inp.onkeydown=function(e){if(e.key==='Enter')chk();};
+if(!res){card.appendChild(inp);var r2=el('div','row');r2.appendChild(btn('Kiểm tra',chk,'g'));r2.appendChild(btn('Xem đáp án',function(){res=grade('');render();}));card.appendChild(r2);}}
+card.appendChild(msg);
+var n=el('div','row');if(i>0)n.appendChild(btn('← Câu trước',function(){go(i-1);}));if(i<S.length-1)n.appendChild(btn('Câu sau →',function(){go(i+1);},'g'));card.appendChild(n);}
+function stopRec(){if(rec){rec.onresult=rec.onend=rec.onerror=null;rec.abort();rec=null;}}
+function go(k){stopRec();i=k;res=null;render();playS(false);}
+function speak(msg,b){var R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R){msg.textContent='Trình duyệt này chưa dùng được micro. Hãy mở bằng Chrome.';return;}
+if(rec){rec.stop();return;}
+v.pause();var said='',failed=false;rec=new R();rec.lang='en-US';rec.interimResults=true;rec.continuous=true;
+rec.onresult=function(e){said='';for(var k=0;k<e.results.length;k++)said+=e.results[k][0].transcript+' ';msg.textContent=said;};
+rec.onerror=function(e){if(e.error==='not-allowed'){failed=true;msg.textContent='Bạn bấm Cho phép (Allow) micro rồi thử lại nhé.';}};
+rec.onend=function(){rec=null;b.textContent='🎤 Bấm để nói';if(said.trim()){res=grade(said);render();}else if(!failed){msg.textContent='Chưa nghe thấy gì, thử lại nhé.';}};
+rec.start();b.textContent='■ Nói xong';msg.textContent='Đang nghe, bạn nói đi…';}
+function setMode(m){stopRec();mode=m;res=null;document.getElementById('mS').className=m==='s'?'on':'';document.getElementById('mD').className=m==='d'?'on':'';render();}
+document.getElementById('mS').onclick=function(){setMode('s');};
+document.getElementById('mD').onclick=function(){setMode('d');};
+document.getElementById('all').onclick=function(){v.playbackRate=1;play(OFF,OFF+29.6);};
+render();
+</script>
+</body></html>
