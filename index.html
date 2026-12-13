@@ -8,7 +8,9 @@ header{background:var(--silver);border-bottom:1px solid var(--line);padding:10px
 header b{font:700 21px Georgia,serif}
 main{max-width:760px;margin:0 auto;padding:16px 14px 60px}
 h1{font-size:21px;margin:0 0 4px;line-height:1.3}.mut{color:var(--mut);font-size:14px}
-video{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;display:block;margin:12px 0}
+.vid{position:relative;margin:12px 0}video{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;display:block}
+#mask{position:absolute;left:0;right:0;top:72%;height:15%;background:#2b2f38;color:#f0d98a;font-size:13px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#mask[hidden]{display:none}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 16px;font-weight:700;min-height:44px}
 button.g,button.on{background:var(--gold);border-color:#b08420}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
@@ -25,9 +27,9 @@ footer{margin-top:20px;font-size:13px;color:var(--mut)}
 <main>
 <h1>A1 · Bài 1: Welcome! Làm quen hàng xóm mới</h1>
 <div class="mut">Video người thật. Video tự dừng sau mỗi câu.</div>
-<video id="v" playsinline preload="metadata" controls>
+<div class="vid"><video id="v" playsinline preload="metadata" controls controlslist="nofullscreen" disablepictureinpicture>
 <source src="https://voa-video-ns.akamaized.net/pangeavideo/2021/02/5/5f/5f00c78a-0f84-41e6-949d-bd808bcadf50_720p.mp4#t=200" type="video/mp4">
-</video>
+</video><div id="mask" hidden>Phụ đề đang được che để bạn luyện nghe</div></div>
 <div class="row"><button id="mS" class="on">Nói theo</button><button id="mD">Nghe và gõ</button><button id="all">Xem cả đoạn</button></div>
 <div class="row nums" id="nums"></div>
 <div class="card" id="card"></div>
@@ -35,14 +37,17 @@ footer{margin-top:20px;font-size:13px;color:var(--mut)}
 </main>
 <script>
 var S=[
-[1.0,3.05,'Pete','Hi! Are you Anna?','Chào! Bạn là Anna à?'],
-[3.15,5.45,'Anna','Yes! Hi there! Are you Pete?','Đúng rồi! Chào bạn! Bạn là Pete hả?'],
-[5.5,6.85,'Pete','I am Pete.','Mình là Pete đây.'],
-[6.95,13.0,'Anna',"Nice to meet you. Let's try that again. I'm Anna. Nice to meet you.",'Rất vui được gặp bạn. Mình chào lại nhé. Mình là Anna. Rất vui được gặp bạn.'],
-[13.1,17.15,'Pete',"I'm Pete. Anna, is that A-N-A?",'Mình là Pete. Anna viết là A-N-A hả?'],
-[17.2,20.05,'Anna','No. A-N-N-A.','Không. A-N-N-A cơ.'],
-[20.15,26.7,'Pete',"Well, Anna with two n's. Welcome to 1400 Irving Street!",'À, Anna hai chữ n. Chào mừng đến số 1400 phố Irving!'],
-[26.8,29.5,'Anna','My new apartment! Yes!','Căn hộ mới của mình! Tuyệt!']];
+[0.8,3.0,'Pete','Hi, are you Anna?','Chào, bạn là Anna à?'],
+[3.05,4.35,'Anna','Yes, hi there. Are you Pete?','Đúng rồi, chào bạn. Bạn là Pete hả?'],
+[4.4,5.45,'Pete','I am Pete.','Mình là Pete đây.'],
+[5.5,7.6,'Anna','Nice to meet you.','Rất vui được gặp bạn.'],
+[7.65,10.7,'Anna',"Let's try that again.",'Mình chào lại nhé.'],
+[10.85,13.0,'Anna',"I'm Anna. Nice to meet you.",'Mình là Anna. Rất vui được gặp bạn.'],
+[13.05,17.1,'Pete',"I'm Pete. Anna, is that A-N-A?",'Mình là Pete. Anna viết là A-N-A hả?'],
+[17.2,19.45,'Anna','No, A-N-N-A.','Không, A-N-N-A cơ.'],
+[19.5,22.85,'Pete',"Well, Anna with two n's.",'À, Anna hai chữ n.'],
+[22.95,26.6,'Pete','Welcome to 1400 Irving Street.','Chào mừng đến số 1400 phố Irving.'],
+[26.7,29.5,'Anna','My new apartment! Yes!','Căn hộ mới của mình! Tuyệt!']];
 var OFF=200,i=0,mode='s',stopAt=null,rec=null,res=null,show=true;
 var v=document.getElementById('v'),card=document.getElementById('card'),nums=document.getElementById('nums');
 function play(a,b){stopAt=b;var go=function(){v.currentTime=a;v.play();};if(v.readyState<1){v.addEventListener('loadedmetadata',go,{once:true});v.load();}else go();}
@@ -58,6 +63,7 @@ return {w:a.map(function(t,k){return [t,ok[k]];}),p:Math.round(d[n][m]/n*100)};}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
 function btn(x,f,c){var b=el('button',c,x);b.onclick=f;return b;}
 function render(){
+document.getElementById('mask').hidden=!!res||(mode==='s'&&show);
 nums.textContent='';S.forEach(function(s,k){nums.appendChild(btn(String(k+1),function(){go(k);},k===i?'on':''));});
 card.textContent='';var s=S[i];card.appendChild(el('div','who','Câu '+(i+1)+'/'+S.length+' · '+s[2]));
 var w=el('div','words');
